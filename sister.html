@@ -76,12 +76,12 @@ opened=t;reset();show('<small style="color:#a33">✦ MERRY CHRISTMAS ✦</small>
 shake.onclick=tap
 c.onclick=tap</script><style>
 footer{bottom:4%;gap:6px}footer button,#shake{min-width:0;padding:11px 13px;font-size:15px}#tip{bottom:13%;background:#24244399;padding:4px}#music,#album,#kitty{position:absolute;padding:5px;font-size:14px;background:#743445}#music{right:3%;top:2%;min-width:44px;font-size:20px}#album{top:31%;left:4%;width:19%;transform:rotate(-7deg);background:#ffe6af;color:#562135}#album img{display:block;width:100%;aspect-ratio:1;object-fit:cover}#kitty{top:72%;right:6%;background:transparent;width:20%;height:11%;border:none;box-shadow:none}
-.stamp{position:absolute;width:10%;aspect-ratio:1;padding:2px;border:0;background:#fff8d9;box-shadow:1px 2px #532737;min-height:0;animation:fly .55s backwards;transform:translate(-50%,-50%) rotate(var(--angle))}.stamp img,#book img{display:block;width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;width:9.4%;aspect-ratio:1;padding:2px;border:0;background:#fff8d9;box-shadow:1px 2px #532737;min-height:0;animation:fly .55s backwards;transform:translate(-50%,-50%) rotate(var(--angle))}.stamp img,#book img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes fly{from{left:12%;top:35%;opacity:0;scale:.3}}
 #book{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:36dvh;overflow:auto;padding:4px}#book button{padding:3px;background:white;border:2px dashed #c39d69;aspect-ratio:4/5;box-shadow:none;min-height:0;overflow:hidden}#book button.sel{border:3px solid #bd3941}#big{width:100%;height:30dvh;object-fit:contain;touch-action:pan-y}dialog:has(#book){padding:14px;width:min(96vw,460px);max-height:95dvh}#count{margin:4px;color:#763544}
 </style>
 <script>
-const photos=[],main=$('main'),saveKey='snowpetSis'
+const photos=["s0.jpg","s1.jpg","s2.jpg","s3.jpg","s4.jpg","s5.jpg","s6.jpg","s7.jpg","s8.jpg","s9.jpg","s10.jpg","s11.jpg","s12.jpg","s13.jpg","s14.jpg","s15.jpg","s16.jpg","s17.jpg","s18.jpg","s19.jpg","s20.jpg","s21.jpg"],main=$('main'),saveKey='snowpetSis'
 let state=JSON.parse(localStorage.getItem(saveKey)||'null')||{breed:0,heart:0,wish:''},save=()=>localStorage.setItem(saveKey,JSON.stringify(state)),flight=-10,feed=-10,can=false,spread=false
 function btn(parent,label,fn,key){let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;if(key)b.id=key;parent.append(b);return b}
 function hint(s){tip.textContent=s}
@@ -105,7 +105,7 @@ function view(j){i=(j+photos.length)%photos.length;$('#big').src=photos[i];$('#c
 photos.forEach((url,k)=>btn($('#book'),'<img alt="照片 '+(k+1)+'" src="'+url+'">',()=>view(k)))
 view(i);let x;$('#big').ontouchstart=e=>x=e.touches[0].clientX;$('#big').ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>30)view(i+Math.sign(d))};$('#big').onclick=()=>view(i+1)}
 if(photos.length){let album=btn(main,'<img src="'+photos[0]+'">相册',()=>{spread=!spread;document.querySelectorAll('.stamp').forEach(b=>b.remove());if(!spread){reset();short();return}
-let k=0;for(let [row,num] of (photos.length>13?[2,3,4,5,6]:[1,2,3,3,4]).entries())for(let a=0;a<num&&k<photos.length;a++){let i=k++,b=btn(main,'<img alt="合照 '+(i+1)+'" src="'+photos[i]+'">',()=>book(i));b.className='stamp';b.style.cssText='left:'+(50+(a-(num-1)/2)*11.3)+'%;top:'+(32+row*8.5)+'%;--angle:'+(i%2?6:-6)+'deg;animation-delay:'+i*.045+'s'}
+let k=0;for(let [row,num] of (photos.length>13?[2,3,4,6,7]:[1,2,3,3,4]).entries())for(let a=0;a<num&&k<photos.length;a++){let i=k++,b=btn(main,'<img alt="合照 '+(i+1)+'" src="'+photos[i]+'">',()=>book(i));b.className='stamp';b.style.cssText='left:'+(50+(a-(num-1)/2)*10.3)+'%;top:'+(32+row*8.5)+'%;--angle:'+(i%2?6:-6)+'deg;animation-delay:'+i*.045+'s'}
 hint('点照片翻邮票册 · 再点相框收起')},'album')}
 // J. Pierpont, Jingle Bells, public-domain refrain, 19th century
 let audioCtx,timer,muted=false
