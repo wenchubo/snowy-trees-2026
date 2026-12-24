@@ -1,0 +1,166 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>雪夜来信</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}body{margin:0;background:#10142e;color:#fff4d0;font:bold 16px monospace;display:grid;place-items:center;height:100dvh}main{position:relative;width:min(100vw,56dvh);height:100dvh;overflow:hidden;container-type:inline-size}canvas{width:100%;height:100%;image-rendering:pixelated;display:block}button,input{font:inherit}button{cursor:pointer;color:#fff7da;background:#b3384c;border:3px solid #431f38;box-shadow:inset 0 3px #ffffff52,inset 0 -4px #0003,0 3px #381e37;padding:12px 15px;min-height:44px}button:active{translate:0 3px}header,footer,#tip{position:absolute;text-align:center;width:100%;text-shadow:0 2px #321e43}header{top:6%;font-size:5cqw;letter-spacing:2px}small{display:block;font-size:12px;letter-spacing:3px;color:#ffda87;margin-bottom:8px}footer{bottom:max(5%,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}footer button{font-size:clamp(14px,4cqw,20px)}#shake{min-width:51%;background:var(--color)}#tip{bottom:15%;font-size:14px}dialog{background:#fff1cb;color:#55263a;border:5px solid #472139;box-shadow:inset 0 0 0 4px #e7ae65,0 8px #251638;width:min(86vw,355px);max-height:85dvh;text-align:center;padding:26px 16px;overflow-wrap:anywhere}dialog::backdrop{background:#100d29ad}dialog[open]{animation:pop .25s} @keyframes pop{from{transform:scale(.6)}}h2{font-size:22px}dialog button{margin:5px;padding:10px}input{padding:10px;width:95%;background:#fff9e5;border:2px solid #a45842;margin:8px}p{line-height:1.6}#list{max-height:23dvh;overflow:auto;font-weight:normal;text-align:left}#list p{border-bottom:1px dashed #bc866d;padding-bottom:6px}#close{background:#326368}#art{cursor:pointer}#catbox{width:90px;height:80px;margin:auto}
+header{top:6.3%;color:#ffebbd;font-size:5.3cqw}#tip{bottom:11.7%;font-size:clamp(11px,3.6cqw,16px);background:#381e33de;padding:4px;line-height:1.3}footer{bottom:max(2%,env(safe-area-inset-bottom));gap:2cqw}footer button{padding:8px 4cqw;font-size:4cqw;min-height:min(44px,9dvh)}#portrait{display:block;width:min(100%,36dvh);height:auto;margin:8px auto;outline:3px solid #bd8056}dialog{padding:16px 10px;max-height:93dvh}dialog h2{margin:6px}dialog button{padding:6px 9px;margin:4px;font-size:15px}#breeds button{font-size:13px;padding:4px;margin:2px;background:#335a61}#meow{font-size:14px;margin:10px auto}#music{position:absolute;right:3%;top:4%;padding:3px;width:42px;background:#693347}#list{max-height:32dvh}#panel small{letter-spacing:1px;color:#8d4650}#touchCat{position:absolute;left:62%;width:33%;top:68%;height:15%;border:none;background:none;box-shadow:none}</style><main><canvas id="art" width="180" height="360" aria-label="圣诞树"></canvas><header></header><div id="tip"></div><footer><button id="shake">✦　摇一摇圣诞树　✦</button></footer></main><dialog id="panel"><section></section><button id="close">回到树下</button></dialog>
+<script>const id=3</script><script>const $=s=>document.querySelector(s),home=id===3,nameTag=['曹可为','披萨no！','秋日番','亲爱的朋友，'][id],accent=['#eb4055','#ff9033','#ee6731','#68d9fa'][id],gold='#ffce60',cream='#fff4cd',dark='#311d3d',c=$('#art'),ctx=c.getContext('2d'),tip=$('#tip'),shake=$('#shake'),panel=$('#panel'),section=$('section')
+document.title=home?'wcbbbbb的圣诞小屋':nameTag+'的圣诞树'
+$('header').innerHTML='<small>✦　DEC 25　✦</small>'+(home?'wcbbbbb的圣诞小屋':'给 '+nameTag+' 的圣诞树')
+document.body.style.setProperty('--color',['#bd3452','#b34d24','#ac4023','#246188'][id])
+let g=ctx,t=0,seed=9,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+function r(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function oval(x,y,w,h,col){for(let j=-h;j<=h;j++){let a=Math.round(w*Math.sqrt(1-j*j/h/h));r(x-a,y+j,2*a+1,1,col)}}
+function light(x,y,a,col){let f=g.createRadialGradient(x,y,0,x,y,a);f.addColorStop(0,col);f.addColorStop(1,col.slice(0,7)+'00');r(x-a,y-a,a*2,a*2,f)}
+function sprite(x,y,lines,p){lines.split('/').forEach((l,j)=>[...l].forEach((k,i)=>{if(p[k])r(x+i,y+j,1,1,p[k])}))}
+function spark(x,y,k,col){r(x-k,y,k*2+1,1,col);r(x,y-k,1,k*2+1,col)}
+function star(x,y){light(x,y,22,'#ffcb6388');sprite(x-8,y-8,'........a/.......aba/.......aba/......abbba/......abbba/aaaaaabbbbbaaaaaa/.abbbbbbccbbbbba/..abbbbccccbbba/...abbbbccbbba/....abbbbbbba/....abbbbbbba/....abbbabbba/...abbba.ab bba/...abba...abba/...aba.....aba/..aa.........aa'.replace('b b','bb'),{a:'#e58a32',b:gold,c:cream})}
+const letters={M:'10001/11011/10101/10101/10001/10001/10001',E:'11111/10000/10000/11110/10000/10000/11111',R:'11110/10001/10001/11110/10100/10010/10001',Y:'10001/10001/01010/00100/00100/00100/00100',C:'01111/10000/10000/10000/10000/10000/01111',H:'10001/10001/10001/11111/10001/10001/10001',I:'11111/00100/00100/00100/00100/00100/11111',S:'01111/10000/10000/01110/00001/00001/11110',T:'11111/00100/00100/00100/00100/00100/00100',A:'01110/10001/10001/11111/10001/10001/10001'}
+function title(){[...'MERRY CHRISTMAS'].forEach((v,i)=>{if(v===' ')return;let y=62+Math.round((i-7)**2*.14);for(let j of [2,1,0])sprite(17+i*10,y+j,letters[v],{1:[cream,gold,'#942e47'][j]})})}
+function pine(x,y,h){r(x-1,y-h,3,h,'#443254');for(let j=0;j<4;j++){let w=h*(.13+j*.04);for(let i=0;i<w*1.5;i++){let a=Math.floor(i*.35)*2;r(x-a,y-h+j*h*.2+i,2*a+1,2,i<w*.92?'#bcd8ff':'#36466e')}}}
+function house(x,y){r(x-14,y-20,28,20,'#823f56');r(x+7,y-33,4,13,'#643852');for(let j=0;j<17;j++){r(x-j,y-35+j,j*2+1,3,'#562c50');r(x-j-1,y-36+j,3,3,cream);r(x+j-1,y-36+j,3,3,cream)}for(let i of [-10,4]){r(x+i,y-15,7,10,gold);r(x+i+3,y-15,1,10,'#883939');r(x+i,y-11,7,1,'#883939');light(x+i+4,y-10,14,'#ffad4277')}}
+function sky(){let grad=g.createLinearGradient(0,0,0,260);[ ['#141338','#474078','#f3979b'],['#102044','#255884','#f6b686'],['#281533','#87405c','#ffa563'],['#0f1945','#355898','#88bed9'] ][id].forEach((v,i)=>grad.addColorStop(i/2,v));r(0,0,180,360,grad)
+for(let i=0;i<130;i++)spark(rand()*180,rand()*210,i%11?0:1,cream)
+light(148,98,30,'#ffe48b66');oval(148,98,11,11,cream);oval(152,95,9,10,home?'#293f79':['#393568','#214e79','#733453'][id])
+for(let j=0;j<3;j++)for(let i=0;i<180;i++)r(i,195+j*16+Math.abs(i%61-30)*.8+4*Math.sin(i/6),1,90,['#776794','#534e83','#383963'][j])
+for(let i=0;i<24;i++)pine(rand()*180,258,22+rand()*42)
+house(17,261);house(163,253);pine(0,268,87);pine(179,269,64)
+for(let j=0;j<4;j++)oval(45+j%2*95,289+j*16,160,34,['#9dafde','#e1edff','#a6b8e2','#48537f'][j])
+r(0,334,180,30,'#48537f')
+for(let i=0;i<110;i++)r(rand()*180,264+rand()*96,rand()*3+1,1,'#ffffff77')}
+function cabin(){
+for(let y=0;y<360;y+=12){r(0,y,180,12,'#412139');r(0,y,180,10,y<253?'#753643':'#985047');r(0,y,180,1,'#b05c4b');for(let j=0;j<9;j++)r(rand()*180,y+rand()*10,rand()*15,1,'#391c3238')}
+r(0,0,180,82,'#401e33');r(0,80,180,3,'#b65e44')
+g.save();g.beginPath();g.rect(15,92,150,133);g.clip();sky();g.restore()
+for(let x of [11,47,87,129,165])r(x,90,5,140,'#542533')
+for(let y of [88,144,224]){r(9,y,162,6,'#542533');r(9,y,162,2,'#d17a50')}
+for(let i=0;i<180;i++){let d=Math.round(9*Math.abs(Math.sin(i*Math.PI/60)));r(i,84+d,1,4,'#164036');if(i%7===0){oval(i,90+d,1,2,gold);light(i,90+d,7,'#ffc75599')}}
+oval(90,284,102,26,'#582538');oval(90,282,99,25,'#c24345');oval(90,282,92,22,gold);oval(90,282,89,20,'#8c2437')
+for(let i=0;i<16;i++)spark(6+i*11,298,1,cream)}
+function box(x,y,col){r(x-10,y-6,21,17,dark);r(x-9,y-5,19,15,col);r(x-11,y-7,23,6,dark);r(x-10,y-6,21,4,col);r(x-2,y-6,5,16,gold);r(x-1,y-6,1,16,cream);for(let a of [-4,4]){oval(x+a,y-10,4,3,gold);oval(x+a,y-10,2,1,col)}r(x-2,y-11,5,5,cream)}
+function layer(draw){let z=document.createElement('canvas');z.width=180;z.height=360;g=z.getContext('2d');draw();g=ctx;return z}
+const bg=layer(()=>{home?cabin():sky();title();oval(90,274,64,9,'#211e493d');r(83,244,15,30,'#552539');r(86,244,5,29,'#994f3e');box(30,278,'#bd3551');box(48,282,'#467baf')
+for(let i=0;i<180;i++){let y=2+Math.round(6*Math.abs(Math.sin(i*Math.PI/45)));r(i,y-3,1,6,'#132f37');r(i,y-3,1,2+i%3,'#317155');if(i%9===4){light(i,y+4,9,'#ffa54077');oval(i,y+3,1,2,i%2?gold:'#ff7464')}}
+for(let x of [15,165]){
+light(x,159,34,'#ffbb5455');r(x-6,148,13,18,dark);r(x-5,150,11,13,'#dd592b');r(x-3,152,7,10,gold);r(x-1,154,3,8,cream);r(x-7,148,15,2,'#b4804b');r(x-6,165,13,1,'#b4804b')
+for(let i=0;i<4;i++)r(x-2-i,144+i,5+2*i,1,dark)}
+})
+const bulbs=[]
+const tree=layer(()=>{
+let tones=[['#092c38','#0c5047','#16735a','#389568'],['#073342','#10565c','#13806a','#50a064'],['#172e36','#335441','#64773e','#a4913e'],['#0d2548','#163f60','#20687a','#56a39a']][id]
+for(let j=4;j>=0;j--){
+let w=22+j*10,base=132+j*30
+for(let i=-w;i<=w;i++){let a=Math.abs(i),u=base-44+Math.floor(a/w*18)*2,b=base+Math.floor(4*Math.cos(i*.34))-Math.floor(a/w*5)
+r(90+i,u,1,b-u+4,tones[0]);r(90+i,u,1,b-u,tones[1]);r(90+i,u,1,b-u-5-rand()*3,tones[2]);r(90+i,u,1,Math.max(1,b-u-14-rand()*5),tones[3]);r(90+i,b-3,1,3,'#79a981')
+if(a>w*.52){r(90+i,u-2,1,4+rand()*4,'#a8d3e0');r(90+i,u-3,1,4,'#f0f7ee')}}
+for(let a=-w+5;a<=w-5;a++){let y=base-10-Math.round(10*(a/w)**2)+Math.round(3*Math.sin(a*.12+j));r(90+a,y,1,2,'#ae7135');r(90+a,y,1,1,gold);if((a+w)%8===0)bulbs.push([90+a,y])}
+for(let a=-j-1;a<=j+1;a++){let x=90+a*(w-8)/(j+1),y=base-6-(Math.abs(a)%2?12:0)-Math.round(4*Math.sin(a+j));let col=(a+j)%3?accent:gold
+r(x-1,y-6,3,3,gold);oval(x,y,4,4,'#672e38');oval(x,y-1,4,3,col);r(x-2,y-3,2,2,cream)
+if((a+j)%4===0){if(id===1)sprite(x-5,y-5,'bbbbbbbbbbb/aaaaaaaaaaa/.aaraaaara./.aaaaaraaa./..araaaaa../..aaaaara../...aaraa.../...aaaaa.../....aaa..../.....a',{b:'#bc5127',a:gold,r:'#db3933'})
+else if(id===0)sprite(x-6,y-4,'rrr.......rrr/rrrrr...rrrrr/rpprrrrrrrppr/rrrrrgggrrrrr/rrrrrgggrrrrr/rrr.rr.rr.rrr/...rr...rr.../..rr.....rr..',{r:accent,p:'#ffac93',g:gold})
+else if(id===3)spark(x,y,5,cream)
+else sprite(x-5,y-5,'.....a/....aaa/.a..aaa..a/.aaaaaaaaa/aaaaaaaaaaa/.aaaaaaaaa/..aaaaaaa/.aaaaaaaaa/.....b/.....b',{a:'#ff762e',b:gold})}
+}}
+star(90,89)})
+let cat={breed:0,love:0,food:60},wishes=[],drop=0,opened=0,mode='',jump=0,online=false
+const snow=Array.from({length:115},()=>[rand()*180,rand()*300,5+rand()*19])
+let feed=-20,flight=-10,can=false,last=-100;function frame(ms){if(ms-last<32){requestAnimationFrame(frame);return}last=ms;t=ms/1000;g.drawImage(bg,0,0)
+g.save();if(home){g.beginPath();g.rect(16,94,149,129);g.clip()}
+for(let [x,y,v] of snow)r((x+7*Math.sin(t+x)+180)%180,(y+t*v)%300,v>20?2:1,v>20?2:1,'#fffeeecc')
+g.restore()
+let age=drop?t-drop:10
+g.save();g.translate(age<.6?Math.round(5*Math.sin(age*31)):0,0);g.drawImage(tree,0,0)
+bulbs.forEach(([x,y],i)=>{let a=Math.sin(t*3+i);light(x,y,7+3*a,'#ffbd4099');oval(x,y,1,1,a>-.6?cream:gold)})
+for(let i=0;i<14;i++)if(Math.sin(i*7+t*3)>.64)spark(90+Math.sin(i*54)*(14+i*3),110+i*11,2,cream)
+wishes.slice(0,12).forEach((_,i)=>{let x=90+(i%2?1:-1)*(11+i*2),y=122+i*11;light(x,y,9,'#fff580cc');spark(x,y,3,cream)})
+light(90,89,13+Math.sin(t*4)*5,'#ffe669aa');g.restore()
+drawCat(139,274-(jump>t?3:0),1.23,false)
+if(jump>t)sprite(136,243,'.rr.rr/rrrrrrr/rrrrrrr/.rrrrr/..rrr/...r',{r:'#ff7194'})
+for(let x of [15,165])light(x,158,21+Math.sin(4*t+x)*3,'#ffb13c66')
+let u=(t-flight)/3
+if(u>=0&&u<1)star(90-71*Math.sin(u*6.283),181+92*Math.cos(u*6.283))
+else if(flight>0){flight=-10;tip.textContent='愿望已挂上树，点许愿可以回看'}
+if(mode==='pet'&&panel.open){
+let portrait=$('#portrait');g=portrait.getContext('2d')
+g.drawImage(bg,0,111,180,129,0,0,120,86)
+for(let i=0;i<36;i++)r(i*37%120,(i*31+t*7)%79,1,1,cream)
+for(let i=0;i<120;i++)r(i,2+5*Math.abs(Math.sin(i*.05236)),1,1,dark)
+for(let i=4;i<120;i+=10)oval(i,4+5*Math.abs(Math.sin(i*.05236)),2,2,[gold,'#ff6969',cream][(i-4)/10%3])
+drawCat(69,48,2,true)
+g=ctx
+}
+if(drop){let y=age<.45?126+154*(age/.45)**2:280-Math.abs(Math.sin((age-.45)*11))*Math.max(0,13-(age-.45)*21);light(90,y,26,'#ffdc6d99');g.save();g.translate(90,Math.round(y));g.scale(1.55,1.55);box(0,0,accent);g.restore()}
+if(opened&&t-opened<2)for(let i=0;i<80;i++){let a=t-opened;r(90+Math.sin(i*52)*a*119,268-a*(150+i*4)+180*a*a,2,3,[accent,gold,cream][i%3])}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+function reset(){drop=0;tip.textContent=home?'点树摇礼物 · 点小猫喂零食':'轻点圣诞树，接住你的礼物';shake.textContent=home?'摇礼物':'✦　摇一摇圣诞树　✦'}
+reset()
+function show(html,m){mode=m;section.innerHTML=html;if(!panel.open)panel.showModal()}
+$('#close').onclick=()=>panel.close();panel.onclose=()=>mode=''
+function tap(){if(!drop){drop=t||.01;tip.textContent='一份礼物落在了树下';shake.textContent='拆礼物';return}
+if(t-drop<.2)return
+opened=t;reset();show('<small style="color:#a33">✦ MERRY CHRISTMAS ✦</small><h2>'+nameTag+'圣诞快乐！</h2><p>'+['祝你减肥成功！','成都AG小落天天开心！','祝你和你的家产永远久久！','愿我们每年冬天，都能在这里碰头。'][id]+'</p>'+(home?'<button onclick="wish()">去许愿</button>':''),'card')}
+shake.onclick=tap
+
+c.onclick=tap
+const main=$('main')
+function btn(parent,label,fn,key){let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;if(key)b.id=key;parent.append(b);return b}
+
+btn(main,'',pets,'touchCat').ariaLabel='喂养圣诞小猫'
+let persistent=true
+try{let old=JSON.parse(localStorage.getItem('wcbbbSnow'));if(old){cat=old.cat;wishes=old.wishes}}catch{persistent=false}
+function save(){try{localStorage.setItem('wcbbbSnow',JSON.stringify({cat,wishes}))}catch{persistent=false}}
+function food(){return Math.max(0,cat.food-Math.max(0,Math.floor((Date.now()-(cat.stamp||Date.now()))/36e5))*3)}
+function list(){let l=$('#list');l.replaceChildren();l.textContent=wishes.length?'':'还没有愿望，来挂第一颗星吧';for(let w of wishes){let p=document.createElement('p');p.textContent='★ '+w.body;l.append(p)}}
+function wish(){show('<h2>★ 好友许愿树</h2><small>'+(persistent?'愿望保存在这台设备上':'仅本次打开有效')+'</small><form><input required maxlength="80" placeholder="写下你的圣诞愿望"><button>挂上星星</button></form><div id="list"></div>','wish');list();$('form').onsubmit=async e=>{e.preventDefault();let i=$('input'),b=$('form button');if(!i.value.trim())return;
+wishes.unshift({body:i.value.trim()});save();panel.close();flight=t;tip.textContent='看，星星正绕着树往上飞！'}}
+function drawCat(x,y,size,closeup){
+let f=closeup?t-feed:10,eat=f>=.62&&f<3.6,reach=Math.min(1,Math.max(0,(f-.27)*3),Math.max(0,(3.9-f)*3)),lick=(1+Math.sin(f*15))/2
+let fur=['#ffae4f','#fff6eb','#fffaf2','#b9bbcf'][cat.breed],stripe=['#ca642c','#363046','#f5d9c5','#737890'][cat.breed],red='#dc2542',pink='#ff8391'
+g.save();g.translate(x,y);g.scale(size,size)
+oval(1,16,18,2,'#4e497855')
+for(let i=0;i<12;i++){let a=9+i*.91,b=13-i*.8+Math.sin(t*4)*i*.22;oval(a,b,3,3,dark);oval(a,b,2,2,i>8?cream:fur)}
+oval(0,9,12,8,dark);oval(0,9,11,7,fur);oval(0,10,7,6,'#fff5df')
+for(let d of [-7,7]){oval(d,15,5,3,dark);oval(d,15,4,2,'#fff5df')}
+r(-11,6,22,4,dark);r(-10,6,20,3,red);oval(0,9,2,2,gold)
+let dx=Math.round(-6*reach),dy=Math.round(reach*(3+lick)+Math.sin(t*3)*.6)
+g.save();g.translate(dx,dy)
+for(let d of [-1,1])for(let j=0;j<9;j++){let a=12*d; r(a-j*.65,-12+j,1+j*1.3,2,dark);if(j>1)r(a-j*.5+1,-12+j,j-1,1,pink)}
+oval(0,-1,15,10,dark);oval(0,-1,14,9,fur)
+for(let d of [-1,1]){oval(5*d,4,7,4,'#fff7e7');r(d*10-2,2,4,2,pink)
+if(jump>t||eat||t%4<.14){r(d*6-2,0,5,1,dark);r(d*6-1,-1,3,1,dark)}
+else{oval(d*6,-1,2,3,dark);r(d*6-1,-3,2,2,'white')}
+for(let i of [2,5])r(d*14-2,i,5,1,dark)
+r(d*4-1,-8,2,3,stripe)}
+r(-1,-8,3,4,stripe);r(-2,2,5,1,dark);r(-1,3,3,1,dark);r(-1,2,3,1,pink)
+if(eat){oval(0,5,3,2,dark);oval(-1,6,2,Math.round(1+lick*3),pink)}
+else{r(-3,5,3,1,dark);r(1,5,3,1,dark);r(0,4,1,1,dark)}
+for(let i=0;i<11;i++){let a=7-i*.7;r(a-i,-20+i,2*i+3,2,dark);r(a-i+1,-20+i,2*i+1,1,red)}
+r(7,-19,7,4,red);oval(14,-15,4,4,dark);oval(14,-15,3,3,cream)
+r(-11,-12,23,5,dark);r(-10,-11,21,3,'#fffbee')
+g.restore()
+if(f<3.8){
+let z=Math.min(1,f/.65);g.save();g.translate(-34+27*z,15-4*z-32*z*(1-z))
+if(can){r(-7,0,15,7,dark);r(-6,1,13,5,red);r(-6,0,13,1,cream);oval(0,0,5,1,'#b9623a');r(-2,2,5,2,gold)}
+else{g.rotate(.92);r(-3,0,7,20,dark);r(-2,1,5,18,red);r(-2,4,5,7,gold);r(-2,2,5,1,cream);r(-2,16,5,1,cream);oval(0,0,1,Math.max(1,Math.round(4-f)), '#ffbc80')}
+g.restore()}
+if(f>=3.6&&f<5.6)sprite(-21,-12-(f-3.6)*4,'.rr.rr/rrrrrrr/rrrrrrr/.rrrrr/..rrr/...r',{r:red})
+g.restore()
+}
+
+function stats(){return '饱腹 '+food()+' / 100　♥ '+cat.love}
+function pets(){
+show('<h2>wcbbbbb家的小猫</h2><canvas id="portrait" width="120" height="86"></canvas><div id="meow">'+stats()+'</div><button id="stick">喂猫条</button><button id="tin">喂罐头</button><button id="pat">摸摸头</button><div id="breeds"></div>','pet')
+;['橘猫','奶牛猫','白猫','银渐层'].forEach((v,i)=>btn($('#breeds'),(cat.breed===i?'✓ ':'')+v,()=>{cat.breed=i;save();pets()}))
+let label=$('#meow')
+function reply(msg){label.textContent=msg;clearTimeout(label.timer);label.timer=setTimeout(()=>label.textContent=stats(),1800)}
+$('#portrait').onclick=$('#pat').onclick=()=>{jump=t+1;cat.love++;save();reply('呼噜呼噜～ ♥ '+cat.love)}
+for(let k of ['stick','tin'])$('#'+k).onclick=()=>{
+can=k==='tin';feed=t;cat.food=Math.min(100,food()+(can?30:12));cat.stamp=Date.now();cat.love+=can?3:1;save();reply(can?'开罐啦！':'舔一口，再舔一口～')}}
+btn($('footer'),'★ 许愿',wish);btn($('footer'),'养猫',pets);shake.style.minWidth='auto'
+// J. Pierpont, Jingle Bells, public-domain refrain, 19th century
+let audioCtx,timer,muted=false
+function play(){if(muted)return;audioCtx??=new AudioContext();audioCtx.resume().then(()=>{if(timer)music.textContent="♫";if(timer||muted||audioCtx.state!=='running')return;music.textContent='♫'
+function bells(){let at=audioCtx.currentTime+.05;
+for(let n of '333-333-35123---4444433332232-5-333-333-35123---4444433355421---'.split('')){if(n!=='-'){let o=audioCtx.createOscillator(),v=audioCtx.createGain();o.frequency.value=[0,523.25,587.33,659.25,698.46,784][+n];v.gain.setValueAtTime(.0001,at);v.gain.exponentialRampToValueAtTime(.07,at+.009);v.gain.exponentialRampToValueAtTime(.0001,at+.75);o.connect(v).connect(audioCtx.destination);o.start(at);o.stop(at+.8)}at+=.245}}
+bells();timer=setInterval(bells,19000)})}
+const music=btn(main,'♪',()=>{if(audioCtx?.state==='running'){muted=true;audioCtx.suspend();music.textContent='静'}else{muted=false;play()}},'music');music.ariaLabel='播放或暂停 Jingle Bells';document.addEventListener('pointerdown',e=>{if(e.target!==music)play()})
+</script></html>
