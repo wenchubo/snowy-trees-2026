@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#0b1032"><link rel="icon" href="data:,"><title>高一一班，元旦快乐！｜北化附中 2027</title>
+<style>
+*{box-sizing:border-box}body{background:#101533;margin:0;color:#fff4dc;font:15px system-ui,"PingFang SC",sans-serif}button{background:none;color:inherit;font:inherit;cursor:pointer;padding:0;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active{scale:.96}
+main{height:100vh;height:100svh;min-height:550px;position:relative;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 56%,#87567e 0%,#313165 35%,transparent 70%),linear-gradient(#070c27,#151b44 43%,#242752 62%,#090e27 99%);--u:min(1vw,.57svh)}
+#sky{position:absolute;inset:0;z-index:-1;pointer-events:none}header{display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(env(safe-area-inset-top),2.6%);left:5%;right:5%;font-size:13px;letter-spacing:1.5px;color:#ffe2ae}header button{border-radius:40px;border:1px solid #ffedc558;padding:8px 14px;background:#16163077}
+.hero{position:absolute;top:12%;left:0;width:100%;pointer-events:none}.en{font:600 clamp(10px,2.5*var(--u),15px) Georgia;letter-spacing:.43em;color:#ffdc9e}
+.year{font: bold calc(29 * var(--u))/1 Georgia,'Times New Roman',serif;letter-spacing:-.035em;background:linear-gradient(#fff 11%,#fff0cd 42%,#ffc077 87%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #bd674a) drop-shadow(0 0 17px #ffb76e55);position:relative;width:fit-content;margin:0 auto}
+.year:after,.year:before{content:'✦';font-size:.23em;position:absolute;top:15%;right:-12%;color:#fff6cf;animation:pulse 1.9s infinite alternate}.year:before{left:-13%;right:auto;top:58%;font-size:.16em}h1{margin:1vh 0 0;font:900 calc(6.35 * var(--u))/1.3 'Songti SC',STSong,serif;letter-spacing:.11em;padding-left:.55em;text-shadow:0 2px 13px #ffa06973}
+.hero p{font-size:clamp(12px,3.15 * var(--u),17px);letter-spacing:.12em;margin:1.3vh 0;color:#ffe6d8}
+.stage{width:min(98vw,82svh);position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);aspect-ratio:2}
+.land{width:100%;filter:drop-shadow(0 15px 10px #0a0f3280) drop-shadow(0 0 17px #ffb97440);animation:float 5s infinite ease-in-out}.land img{width:100%;display:block}
+.cat{position:absolute;width:22%;right:10%;bottom:-7%;filter:drop-shadow(0 5px 8px #13123299);animation:float 3.5s infinite ease-in-out}.cat svg{display:block;width:100%}
+.pic{position:absolute;width:21%;background:#fffaeb;padding:1%;padding-bottom:3%;box-shadow:0 4px 16px #0a102999;transform:rotate(-10deg);left:6%;top:-10%}.pic.second{transform:rotate(8deg);left:24%;top:-16%}.pic img{width:100%;display:block}.pic:after{content:'';position:absolute;left:35%;top:-6%;width:34%;height:16%;background:#f1c787cb;transform:rotate(-4deg)}
+.foot{position:absolute;bottom:max(3.4%,env(safe-area-inset-bottom));width:100%;height:24%;display:flex;align-items:center;flex-direction:column;justify-content:space-evenly}
+#clock{color:#ffe3b0;letter-spacing:2px;font-size:clamp(12px,1.8svh,16px);font-variant-numeric:tabular-nums}
+.open{background:linear-gradient(#fff4d5,#ffc680);color:#6e291e;font-size:clamp(17px,2.4svh,23px);font-weight:bold;letter-spacing:.1em;border:1px solid #fff7e0;padding:0 2em;height:clamp(46px,6.7svh,65px);border-radius:50px;box-shadow:0 4px #be694c,0 0 35px #ff9c5a55;display:flex;align-items:center;gap:11px}.open svg{width:1.38em}
+nav{display:flex;gap:clamp(15px,7vw,58px);margin-top:1.7svh}nav button{display:flex;align-items:center;flex-direction:column;gap:5px;color:#fff2dc;font-size:clamp(12px,1.75svh,16px);letter-spacing:1px}nav svg{width:1.65em;fill:none;stroke:#ffdaa2;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+@keyframes float{50%{translate:0 -5px}}@keyframes pulse{50%{opacity:.4;scale:.65}}@media(min-aspect-ratio:55/100){.hero{top:7%}.stage{top:55%;width:70svh}.year{font-size:14svh}h1{font-size:3.45svh}.foot{height:23%;bottom:2%}.hero p{margin-top:.6vh}.pic{left:-10%;top:10%}.pic.second{left:6%;top:3%}.cat{right:5%;bottom:-3%}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-aspect-ratio:80/100) and (min-aspect-ratio:50/100){.hero{top:10%}.stage{width:min(96vw,59svh);top:54%}.pic{left:4%;top:-5%}.pic.second{left:22%;top:-9%}.cat{right:9%}.year{font-size:13.8svh}h1{margin:0;font-size:3.4svh}.hero p{margin-top:.6vh}}
+@media(max-height:610px) and (orientation:portrait){.hero{top:11%}.stage{width:54svh}.en{font-size:9px}}
+@media(orientation:landscape) and (max-height:550px){main{--u:5px}.stage{width:355px}.hero{top:5%}.year{font-size:77px}h1{font-size:19px}}
+</style>
+<main><canvas id="sky"></canvas>
+<header><span>✦　北化附中 · 高一一班</span><button onclick="poster()">保存海报 ↓</button></header>
+<div class="hero"><div class="en">HAPPY NEW YEAR</div><div class="year">2027</div><h1>高一一班，元旦快乐！</h1><p>愿我们学业进步，身体健康，天天开心。</p></div>
+<div class="stage"><button class="land" onclick="album(2)"><img src="campus.webp" fetchpriority="high" alt="看北化附中校园"></button>
+<button class="pic" onclick="album(0)"><img src="small1.webp" alt="军训合照"></button><button class="pic second" onclick="album(1)"><img src="small2.webp" alt="运动会合照"></button>
+<button class="cat" aria-label="喂学姐" onclick="pet()"><svg viewBox="85 20 235 345"><clipPath id="outline"><path d="M103 101C91 28 96 11 149 57Q199 34 248 60C291 27 301 34 281 109Q305 166 252 189Q270 230 261 280C312 262 322 331 277 345L223 347Q203 353 190 347Q167 352 151 345Q126 349 111 341Q99 339 103 320Q94 292 112 268Q105 243 125 185Q78 157 103 101"/></clipPath><image href="cat.webp" width="400" height="400" clip-path="url(#outline)"/></svg></button></div>
+<div class="foot"><button id="clock" onclick="finale()">✦　点亮一班的夜空　✦</button>
+<button class="open" onclick="gift()"><svg viewBox="0 0 24 24" fill="#ce4239"><rect x="3" y="11" width="18" height="11" rx="2"/><rect x="1" y="6" width="22" height="6" rx="1"/><path d="M12 7C0 8 6-5 12 7C18-5 24 8 12 7" fill="none" stroke="#ce4239" stroke-width="2"/><path stroke="#ffefb8" stroke-width="3" d="M12 6V22"/></svg>拆开新年礼物</button>
+<nav><button onclick="album(0)"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>翻相册</button><button onclick="wish()"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>许个愿</button><button onclick="pet()"><svg viewBox="0 0 24 24"><path d="M3 4l5 4q4-2 8 0l5-4v11Q21 21 12 21T3 15Z M8 13v1m8-1v1m-5 2h2"/></svg>喂学姐</button><button onclick="finale()"><svg viewBox="0 0 24 24"><path d="M12 8V2m0 20v-6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></svg>放烟花</button></nav></div></main>
+<script>
+let before=false;function tick(){let s=Math.ceil((Date.parse('2027-01-01T00:00:00+08:00')-Date.now())/1000);if(before&&s<=0)finale();before=s>0;document.getElementById('clock').textContent=before?'距 2027 还有　'+[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(' : '):'✦　新年第一场烟花，送给你　✦'}setInterval(tick,500);tick()
+document.querySelector('main').onclick=e=>{if(!e.target.closest('button'))bloom(e.clientX,e.clientY)}
+;(()=>{
+ const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),tau=Math.PI*2,
+ rand=Math.random,cos=Math.cos,sin=Math.sin,
+ palette=['#ffd475','#fff7cb','#ff9357','#ff7097','#ffcad9','#94dcff','#deb3ff'];
+ let width,height,size,stars,snow,shells=[],queue=[],t=0,last=0,next=0,turn=0,raf=0;
+ const glows=palette.map(col=>{
+  let s=document.createElement('canvas');s.width=s.height=48;
+  const c=s.getContext('2d'),g=c.createRadialGradient(24,24,0,24,24,24);
+  for(const [p,a] of [[0,'ff'],[.095,'bc'],[.22,'54'],[.50,'19'],[1,'00']])g.addColorStop(p,col+a);
+  c.fillStyle=g;c.fillRect(0,0,48,48);return s;
+ });
+ function glow(x,y,r,col,a){
+  ctx.globalAlpha=Math.min(1,a);ctx.drawImage(glows[col],x-r,y-r,r*2,r*2);
+ }
+ function spawn(x,y,type,age=0,scale=1,accent){
+  const kind=type||(['gold','peony','ring','peony'][Math.floor(rand()*4)]),
+  radius=size*scale*(.19+rand()*.045),hue=accent??(kind==='heart'?3:kind==='gold'||kind==='star'?0:[3,5,6,0][Math.floor(rand()*4)]),
+  count=kind==='peony'?108:kind==='ring'?58:kind==='heart'?76:82,points=[],phase=rand()*tau;
+  for(let i=0;i<count;i++){
+   const a=tau*(i+rand()*.42)/count;let r=kind==='peony'?.26+.86*Math.sqrt(rand()):kind==='gold'?.56+.54*rand():1;
+   if(kind==='star')r=.43+.57*Math.pow(.5+.5*cos(a*5),2.1);
+   let vx=r*sin(a),vy=-r*cos(a);
+   if(kind==='heart'){vx=sin(a)**3; vy=-(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a)+2)/16}
+   const c=rand()<.72?hue:(hue===3?4:hue===0?2:1);
+   points.push({x:vx*radius,y:vy*radius,c,b:.78+.46*rand(),v:rand(),life:1.24+rand()*.85});
+  }
+  for(let i=0;i<31;i++){
+   let a=phase+tau*i/31,r=radius*(.12+.27*rand());
+   points.push({x:cos(a)*r,y:sin(a)*r,c:i%4?1:hue,b:.65,v:rand(),life:.55+rand()*.6});
+  }
+  shells.push({x,y,radius,points,hue,start:t-age,kind});
+  if(shells.length>8)shells.shift();
+ }
+ function paint(s){
+  const age=t-s.start,X=s.x,Y=s.y,R=s.radius;
+  if(age<0){
+   let f=Math.min(1,-age/.56),y=Y+height*.44*f**1.32,x=X+R*.12*f;
+   ctx.globalAlpha=.86;ctx.strokeStyle=palette[0];ctx.lineWidth=1.2;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+1,y+height*.04*f);ctx.stroke();
+   glow(x,y,11,0,1);return;
+  }
+  const d=1-Math.exp(-2.42*age),gravity=R*.144*age*age,fade=Math.min(1,age*18);
+  glow(X,Y,R*.96,s.hue,Math.exp(-2.2*age)*.4);
+  if(age<.32)glow(X,Y,R*.44,1,1-age/.32);
+  const dt=.245+age*.19,prior=Math.max(0,age-dt),prev=1-Math.exp(-2.42*prior),
+    drop=R*.144*prior*prior;
+  for(const p of s.points){
+   if(p.life<=age)continue;
+   const f=age/p.life,a=Math.min(1,(1-f)*2.2)*fade,b=p.b,
+   x=X+p.x*d,y=Y+p.y*d+gravity,
+   shimmer=.65+.35*sin(p.v*120+age*23),strength=a*(.52+.48*shimmer);
+   ctx.globalAlpha=strength*.62;ctx.strokeStyle=palette[p.c];ctx.lineWidth=b*(1-.42*f);
+   ctx.beginPath();ctx.moveTo(X+p.x*prev,Y+p.y*prev+drop);
+   ctx.quadraticCurveTo(X+p.x*(prev+d)*.5,Y+p.y*(prev+d)*.5+drop,x,y);ctx.stroke();
+   if(p.v>.20)glow(x,y,b*(6+3*shimmer),p.c,strength*.82);
+   ctx.globalAlpha=strength;ctx.fillStyle=palette[p.v>.33?p.c:1];
+   let r=b*(.53+shimmer*.65);ctx.fillRect(x-r,y-r,2*r,2*r);
+   if(p.v>.46&&age>.21){
+    ctx.globalAlpha=strength*shimmer*.58;
+    ctx.fillRect(X+p.x*prev,Y+p.y*prev+drop+p.v*age*5,1.2,1.2);
+   }
+  }
+ }
+ function draw(now){
+  raf=0;if(document.hidden)return;
+  const stop=motion.matches;
+  if(last&&now-last<(width<750?26:15)&&!stop){raf=requestAnimationFrame(draw);return}
+  if(last&&!stop)t+=Math.min(.095,(now-last)/1e3);
+  last=now;
+  ctx.clearRect(0,0,width,height);ctx.globalCompositeOperation='lighter';
+  ctx.fillStyle='#fff1d6';
+  for(let p of stars){
+   const x=p.x*width,y=p.y*height,a=.56+.36*sin(t*p.f+p.z);
+   ctx.globalAlpha=a;const b=p.b;
+   ctx.fillRect(x-b*.5,y-b*.5,b,b);
+   if(b>1.77){
+    glow(x,y,10,0,a*.55);ctx.globalAlpha=a*.76;
+    ctx.fillRect(x-.46,y-4,.92,8);ctx.fillRect(x-3,y-.45,6,.9)
+   }
+  }
+  if(!stop&&t>=next){
+   const right=turn++%2,x=width*(right?.78+rand()*.15:.07+rand()*.15),y=height*(.107+rand()*.244);
+   spawn(x,y,turn%4===1?'gold':turn%4===2?'peony':turn%4===3?'ring':'peony',-.56,.74+rand()*.35,turn%4===2?3:undefined);
+   next=t+.91+rand()*.57;
+  }
+  while(queue.length&&queue[0].at<=t){
+   let q=queue.shift();spawn(q.x,q.y,q.type,-.37,q.scale,q.hue);
+  }
+  shells=shells.filter(s=>t-s.start<2.13);
+  for(const s of shells)paint(s);
+  ctx.fillStyle='#f0f7ff';
+  for(let p of snow){
+   let x=p.x*width+sin(p.z+t*.65)*14,y=(p.y*height+t*p.f)%(height+8)-4;
+   ctx.globalAlpha=.31+.15*sin(p.z+t);ctx.beginPath();ctx.arc(x,y,p.b,0,tau);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(!stop)raf=requestAnimationFrame(draw);
+ }
+ function start(){
+  if(raf)cancelAnimationFrame(raf);
+  last=0;raf=requestAnimationFrame(draw);
+ }
+ function resize(){
+  width=innerWidth;height=innerHeight;size=Math.min(width,height,840);
+  let r=Math.min(devicePixelRatio||1,2,Math.sqrt(2700000/(width*height)));
+  canvas.width=Math.round(width*r);canvas.height=Math.round(height*r);
+  canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(r,0,0,r,0,0);
+  const flecks=(n,flake)=>Array.from({length:n},()=>({x:rand(),y:rand(),b:.5+rand()**2*1.47,z:rand()*tau,f:flake?9+rand()*24:1+rand()*2}));
+  stars=flecks(Math.min(410,Math.floor(width*height/3200)+85),false);
+  snow=flecks(Math.min(120,Math.floor(width*height/7400)+21),true);
+  shells=[];queue=[];next=t+.36;
+  spawn(.145*width,.195*height,'gold',.63,1.08,0);
+  spawn(.86*width,.147*height,'peony',.39,.93,3);
+  spawn(.905*width,.351*height,'ring',.77,.54,0);
+  start()
+ }
+ window.bloom=(x=width*.5,y=height*.22,type)=>{
+  if(motion.matches){shells=shells.slice(0,3);spawn(x,y,type,.7);start()}
+  else spawn(x,y,type,0,1.12)
+ };
+ window.finale=()=>{
+  if(motion.matches){window.bloom(width*.5,height*.15,'heart');return}
+  queue=[];
+  for(let i=0;i<16;i++){
+   const f=i%2?.71+rand()*.22:.07+rand()*.22;
+   queue.push({at:t+i*.24,x:width*f,y:height*(.12+.22*rand()),type:['gold','peony','ring','heart','peony'][i%5],hue:[0,3,5,3,0][i%5],scale:.79+rand()*.48});
+  }
+  queue.push({at:t+3.7,x:width*.5,y:height*.21,type:'heart',hue:3,scale:1.25});
+  next=t+5.2
+ };
+ addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',start);
+ if(motion.addEventListener)motion.addEventListener('change',resize);else motion.addListener(resize);
+ resize()
+})();
+;
+;(()=>{
+const pages=[
+ ['class1.webp','初见，藤韵书香','军训 · 凉亭下的我们'],
+ ['class2.webp','高一一班，集合！','运动会 · 站在同一块班牌下'],
+ ['view1.webp','明年校门口见','北化附中 · 校门'],
+ ['view2.webp','走过宏德之星','北化附中 · 中心花园'],
+ ['view3.webp','再踢五分钟吧','北化附中 · 灯光球场']
+];
+let d,turn;
+window.album=(index=0)=>{
+ if(!d){
+ const css=document.createElement('style');
+ css.textContent=`
+ #nyAlbum{position:fixed;inset:0;margin:auto;background:none;border:none;box-shadow:none;padding:0;overflow:visible;color:#fff3ce;width:min(94vw,780px);max-width:none;max-height:100vh;max-height:100dvh;font:14px/1.4 system-ui,sans-serif;text-align:center;letter-spacing:0;transform:none}
+ #nyAlbum:not([open]){display:none}
+ #nyAlbum::backdrop{background:radial-gradient(1px 1px at 15px 21px,#ffeeb190,transparent) 0 0/89px 94px,radial-gradient(1px 1px at 34px 5px,#fff9,transparent) 0 0/113px 128px,linear-gradient(#0e1137de,#101131eb);backdrop-filter:blur(6px)}
+ #nyAlbum *{box-sizing:border-box}
+ #nyAlbum .naRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 4px;position:static;transform:none}
+ #nyAlbum button{appearance:none;position:static;display:grid;place-items:center;background:#fff1;color:#ffedbf;box-shadow:none;border:1px solid #ffedbf63;border-radius:50%;width:43px;height:43px;margin:0;padding:0;font:24px/1 Arial,sans-serif;cursor:pointer;transform:none;touch-action:manipulation}
+ #nyAlbum button:active{background:#ffd78c40}
+ #nyAlbum .naTitle{letter-spacing:2px;font-size:14px;font-weight:600}
+ #nyAlbum .naPaper{background:linear-gradient(125deg,#fffaed,#fff4d6);color:#342333;border-radius:5px;padding:clamp(7px,2.5vw,14px);box-shadow:0 14px 50px #02031670,inset 0 0 0 1px #dfb966;position:relative}
+ #nyAlbum .naPhoto{display:block;position:relative;width:100%;max-height:57vh;max-height:57dvh;aspect-ratio:1.58;touch-action:none;overflow:hidden;user-select:none;cursor:zoom-in;background:#13172c}
+ #nyAlbum img{position:static;display:block;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;object-fit:contain;pointer-events:none;image-rendering:auto;transform-origin:center}
+ #nyAlbum .naCaption{text-align:left;padding:4px 5px 0}
+ #nyAlbum .naCaption strong{display:block;font:700 clamp(17px,4.8vw,22px)/1.5 "Songti SC","STSong",serif;letter-spacing:1px}
+ #nyAlbum .naCaption span{display:block;font-size:12px;color:#846142}
+ #nyAlbum .naNo{font:italic 19px/1 Georgia,serif;color:#955320;padding-right:5px;white-space:nowrap}
+ #nyAlbum .naTips{font-size:12px;letter-spacing:1px}
+ @media(max-height:490px){#nyAlbum .naPhoto{max-height:calc(100dvh - 186px)}#nyAlbum .naRow{padding:3px}#nyAlbum .naPaper{padding:6px}#nyAlbum .naCaption span{display:none}}
+ `;
+ document.head.append(css);
+ d=document.createElement('dialog');d.id='nyAlbum';d.setAttribute('aria-label','高一一班相册');
+ d.innerHTML=`<div class="naRow"><span class="naTitle">✦　高一一班 · 时光相册</span><button aria-label="关闭相册">×</button></div><div class="naPaper"><div class="naPhoto" tabindex="0" role="button" aria-label="放大照片"><img draggable="false" alt=""></div><div class="naRow" aria-live="polite"><div class="naCaption"><strong></strong><span></span></div><div class="naNo"></div></div></div><div class="naRow"><button aria-label="上一张">‹</button><div class="naTips"></div><button aria-label="下一张">›</button></div>`;
+ document.body.append(d);
+ const $=s=>d.querySelector(s),[close,prev,next]=d.querySelectorAll('button'),box=$('.naPhoto'),img=$('img');
+ let i=0,scale=1,x=0,y=0,gesture=null;
+ function paint(){
+ const w=box.clientWidth,h=box.clientHeight,ratio=img.naturalWidth/img.naturalHeight||1;
+ const limit=(v,n)=>Math.min(Math.max(0,n),Math.max(Math.min(0,-n),v));
+ x=limit(x,(Math.min(w,h*ratio)*scale-w)/2); y=limit(y,(Math.min(h,w/ratio)*scale-h)/2);
+ img.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
+ box.style.cursor=scale>1?'grab':'zoom-in';
+ box.setAttribute('aria-label',scale>1?'还原照片':'放大照片');
+ $('.naTips').textContent=scale>1?'拖动查看 · 轻点还原':'左右滑动 · 轻点放大';
+ }
+ function toggle(dx=0,dy=0){scale=scale===1?3:1;x=dx*(1-scale);y=dy*(1-scale);paint()}
+ turn=n=>{
+ i=((n%pages.length)+pages.length)%pages.length;
+ const [url,title,desc]=pages[i];scale=1;x=y=0;gesture=null;
+ img.alt=title+'，'+desc;img.src=url;
+ $('.naCaption strong').textContent=title;$('.naCaption span').textContent=desc;
+ $('.naNo').textContent='0'+(i+1)+' / 05';paint();
+ };
+ img.onload=paint;img.onerror=()=>{$('.naTips').textContent='照片暂时没加载，翻页再试试'};
+ close.onclick=()=>d.close();prev.onclick=()=>turn(i-1);next.onclick=()=>turn(i+1);
+ d.onclick=e=>{if(e.target===d)d.close()};
+ d.onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(i+(e.key==='ArrowLeft'?-1:1))}
+ if(e.target===box&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}
+ };
+ box.onpointerdown=e=>{if(!e.isPrimary)return;gesture=[e.clientX,e.clientY,x,y];box.setPointerCapture(e.pointerId)};
+ box.onpointermove=e=>{if(!gesture||scale===1||!e.isPrimary)return;x=gesture[2]+e.clientX-gesture[0];y=gesture[3]+e.clientY-gesture[1];paint()};
+ box.onpointerup=e=>{
+ if(!gesture||!e.isPrimary)return;
+ const dx=e.clientX-gesture[0],dy=e.clientY-gesture[1],b=box.getBoundingClientRect();gesture=null;
+ if(Math.hypot(dx,dy)<9)toggle(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2);
+ else if(scale===1&&Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy))turn(i+(dx<0?1:-1));
+ };
+ box.onpointercancel=()=>gesture=null;
+ window.addEventListener('resize',()=>{if(d.open)paint()});
+ }
+ if(!d.open)d.showModal();turn(Number.isInteger(index)?index:0)
+};
+})();
+;
+;(()=>{
+ let d, n=0, busy=false, recent='';
+ const key='bhfz-2027-cat-hearts';
+ try{n=Math.max(0,parseInt(localStorage.getItem(key),10)||0)}catch{}
+ const fish='<path d="M13 24q8-9 17 0-9 9-17 0m0 0-5-4v8z" fill="#fff8de"/><circle cx="25" cy="23" r="1.1" fill="#302749"/>';
+ const food=[
+ '<svg viewBox="0 0 42 46" aria-hidden="true"><g transform="rotate(28 21 22)"><rect x="12" y="3" width="18" height="40" rx="3" fill="#ec5657"/><path d="M13 9h16M13 37h16" stroke="#ffdc8b" stroke-width="3"/><g transform="translate(6 4) scale(.8)">'+fish+'</g></g></svg>',
+ '<svg viewBox="0 0 42 46" aria-hidden="true"><path d="M4 15v19c0 7 34 7 34 0V15" fill="#f4a649"/><path d="M4 32c0 7 34 7 34 0" fill="none" stroke="#fff1ad" stroke-width="3"/><ellipse cx="21" cy="15" rx="17" ry="5.4" fill="#ffefbb" stroke="#de8745" stroke-width="1.6"/><ellipse cx="24" cy="15" rx="5" ry="1.9" fill="none" stroke="#de8745" stroke-width="1.6"/><g transform="translate(2 3)">'+fish+'</g></svg>'
+ ];
+ const css=`
+ #bh-pet{position:fixed;inset:0;margin:auto;padding:22px;width:min(370px,91vw);max-width:94vw;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;border:1px solid #fff;border-radius:28px;background:#fff7e5;color:#242248;box-shadow:0 24px 100px #08062680;text-align:center;font:500 15px/1.55 system-ui,"PingFang SC",sans-serif;letter-spacing:0;touch-action:manipulation}
+ #bh-pet:not([open]){display:none}
+ #bh-pet::backdrop{background:rgba(6,7,37,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ #bh-pet button{position:static;display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;margin:0;padding:0;cursor:pointer;color:inherit;border:0;font:700 15px/1.2 system-ui,sans-serif;letter-spacing:0;box-shadow:none;transform:none;transition:transform .15s;background:none}
+ #bh-pet .bp-close{position:absolute;top:15px;right:15px;width:38px;height:38px;border-radius:50%;background:#f2e8d6;color:#49425c;font:400 24px sans-serif}
+ #bh-pet h2{margin:0 0 16px;color:inherit;font:800 21px/32px system-ui,sans-serif;letter-spacing:.04em}
+ #bh-pet .bp-stage{position:relative;display:grid;place-items:center;isolation:isolate;padding:19px 0 26px;border-radius:19px;background:radial-gradient(ellipse at 50% 90%,#62528a,#272758 72%,#17183c);overflow:hidden}
+ #bh-pet .bp-stage:before,#bh-pet .bp-stage:after{content:'✦';position:absolute;color:#ffce7d;left:12%;top:21%;font-size:20px;text-shadow:6px 86px 0 #edcb865e,20px 52px 0 #fff3cc}
+ #bh-pet .bp-stage:after{left:auto;right:12%;top:29%;transform:rotate(170deg);text-shadow:16px -68px #ffc174,29px 31px #ffeec9a0}
+ #bh-pet .bp-face{display:block;width:min(144px,35vw,26vh);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 11%;border:4px solid #fff9e9;box-shadow:0 0 0 2px #ffc568;box-sizing:border-box;border-radius:50%;z-index:1}
+ #bh-pet .bp-score{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:white;background:#c93248;border:2px solid #fff7e5;border-radius:24px;padding:3px 13px;line-height:21px;font-size:14px;font-weight:700;z-index:3;white-space:nowrap}
+ #bh-pet .bp-msg{display:grid;place-items:center;min-height:3.1em;margin:15px 0;font-size:15px;line-height:1.55;color:#383252;text-wrap:balance}
+ #bh-pet .bp-actions{display:flex;gap:10px}
+ #bh-pet .bp-actions button{flex:1;min-width:0;height:54px;border-radius:16px;background:#28234e;color:#fff8e5;font:700 15px/1.2 system-ui,sans-serif}
+ #bh-pet .bp-actions button:first-child{background:#be3346}
+ #bh-pet button:active{transform:scale(.95)}
+ #bh-pet button:focus-visible{outline:3px solid #e2a533;outline-offset:2px}
+ #bh-pet svg{display:block;width:32px;height:37px}
+ #bh-pet .bp-fx{position:absolute;z-index:2;top:42%;left:50%;color:#fc6474;font-size:24px;font-style:normal;pointer-events:none}
+ #bh-pet .bp-fx svg{width:44px;height:48px}
+ @media(max-height:470px){#bh-pet{padding:12px 18px}#bh-pet h2{margin-bottom:5px}#bh-pet .bp-face{width:20vh}#bh-pet .bp-stage{padding:8px 0 24px}#bh-pet .bp-msg{margin:6px 0;font-size:14px}#bh-pet .bp-close{top:6px}}
+ `;
+ function create(){
+ const style=document.createElement('style');style.textContent=css;document.head.append(style);
+ d=document.createElement('dialog');d.id='bh-pet';d.setAttribute('aria-labelledby','bh-pet-title')
+ d.innerHTML='<button type="button" class="bp-close" aria-label="关闭">×</button><h2 id="bh-pet-title">学姐的跨年夜宵</h2><div class="bp-stage"><img class="bp-face" alt="穿红白校服的橘猫学姐" src="senior.webp"><span class="bp-score">♥ <b>'+n+'</b></span></div><div class="bp-msg" role="status"></div><div class="bp-actions"><button type="button">'+food[0]+'喂猫条</button><button type="button">'+food[1]+'开罐头</button></div>'
+ document.body.append(d);
+ const stage=d.querySelector('.bp-stage'), face=d.querySelector('img'), msg=d.querySelector('.bp-msg'), score=d.querySelector('b')
+ msg.innerHTML=n?'又见面啦，一班的老朋友！<br>今年的第一口好运，分你一半。':'高一一班，你们也在等新年呀！<br>学姐值夜班，能加个餐吗？';
+ const close=()=>d.close?d.close():d.removeAttribute('open');
+ d.querySelector('.bp-close').onclick=close;
+ d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}}
+ function fx(content,from,to,ms,delay){
+ const el=document.createElement('i');el.className='bp-fx';el.innerHTML=content;stage.append(el)
+ el.animate([{transform:from,opacity:1},{transform:to,opacity:0}],{duration:ms,delay,fill:'both',easing:'ease-out'}).onfinish=()=>el.remove()
+ }
+ const wishes=['愿一班的每个人，都能睡个好觉。','新的一年，难题都会，考试不慌！','愿你身体健康，天天都能笑出声。','愿下次跑八百，风都在身后帮你。','愿你每一次努力，都能在成绩单上看见。','愿放学路上，永远有人等你一起走。','高一一班，2027 元旦快乐！']
+ d.querySelectorAll('.bp-actions button').forEach((btn,i)=>btn.onclick=()=>{
+ if(busy)return;busy=true;setTimeout(()=>busy=false,640)
+ recent=i?'咔哒！罐头一开，学姐就来。':'呼噜呼噜，猫条真香！'
+ score.textContent=++n;try{localStorage.setItem(key,String(n))}catch{}
+ msg.innerHTML=recent+'<br>'+wishes[(n-1)%wishes.length]
+ if(!face.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ fx(food[i],'translate('+(i?65:-104)+'px,70px) rotate('+(i?25:-25)+'deg)','translate(-21px,-3px) scale(.65)',550,0)
+ face.animate([{transform:'none'},{transform:'translateY(7px) rotate(-5deg)'},{transform:'translateY(-2px)'},{transform:'translateY(5px) rotate(5deg)'},{transform:'none'}],{duration:590,easing:'ease-in-out'})
+ ;[-1,1,-1,1].forEach((s,j)=>fx('♥','translate('+(s*40-10)+'px,10px) scale(.65)','translate('+(s*(81+j*5)-10)+'px,-'+(59-j*8)+'px) rotate('+(s*26)+'deg) scale(1.3)',680,180+j*67))
+ })
+ }
+ window.pet=()=>{if(!d)create();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}}
+})();
+;
+;(()=>{
+let d,value='',key='bhfz-2027-wish',stored=true
+try{value=localStorage.getItem(key)||''}catch{stored=false}
+function make(){
+const style=document.createElement('style')
+style.textContent=`
+#bh-wish{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(370px,91vw);max-height:90vh;max-height:90dvh;padding:26px 22px 22px;overflow:auto;text-align:center;letter-spacing:0;border:1px solid #f9d48370;border-radius:26px;color:#fff3d1;background:radial-gradient(ellipse at top,#423b71,#161a41 80%);box-shadow:0 26px 90px #0006;font:500 15px/1.6 system-ui,sans-serif}
+#bh-wish:not([open]){display:none}
+#bh-wish::backdrop{background:#080a25bf;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#bh-wish button{position:static;display:block;cursor:pointer;box-sizing:border-box;background:#ffdfa3;border:none;box-shadow:none;color:#251e48;width:100%;height:48px;border-radius:15px;font:700 16px system-ui,sans-serif}
+#bh-wish button:disabled{opacity:.5;cursor:default}
+#bh-wish .bw-x{position:absolute;right:12px;top:12px;border-radius:50%;width:36px;height:36px;background:#ffffff13;color:#fff2ce;padding:0;font-size:23px;line-height:36px}
+#bh-wish h2{margin:0 0 17px;color:inherit;letter-spacing:.04em;font:700 21px/1.5 system-ui,sans-serif}
+#bh-wish .bw-star{display:block;color:#ffdfa3;text-shadow:0 0 22px #ffb95b;font-size:34px;line-height:1.4;margin-bottom:7px}
+#bh-wish textarea{display:block;margin:0;width:100%;height:115px;min-height:75px;box-sizing:border-box;font:500 16px/1.65 system-ui,sans-serif;padding:14px;resize:vertical;border:0;border-radius:15px;background:#fff7e6;color:#272449;outline-color:#edb964}
+#bh-wish textarea::placeholder{color:#797182}
+#bh-wish p{margin:12px auto 15px;color:#e2d8ef;font:400 13px/1.5 system-ui,sans-serif}
+`
+document.head.append(style)
+d=document.createElement('dialog');d.id='bh-wish';d.setAttribute('aria-labelledby','bw-title')
+d.innerHTML='<button type="button" class="bw-x" aria-label="关闭">×</button><span class="bw-star" aria-hidden="true">✦</span><h2 id="bw-title">写给 2027 的愿望</h2><textarea aria-label="我的新年愿望" maxlength="120" placeholder="新的一年，我希望……"></textarea><p role="status"></p><button type="button" class="bw-send">让愿望升空</button>'
+document.body.append(d)
+const t=d.querySelector('textarea'),b=d.querySelector('.bw-send'),p=d.querySelector('p')
+function close(){if(d.close)d.close();else d.removeAttribute('open')}
+d.querySelector('.bw-x').onclick=close
+d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}}
+t.oninput=()=>{b.disabled=!t.value.trim()}
+d.prepare=()=>{t.value=value;t.oninput();p.textContent=stored?'愿望只存在这台设备上，随时可以修改。':'当前浏览器只能在本页暂存愿望。';b.textContent=value?'再次放飞愿望':'让愿望升空'}
+b.onclick=()=>{
+const v=t.value.trim();if(!v)return
+value=v
+try{localStorage.setItem(key,v);stored=true}catch{stored=false}
+close()
+const s=document.createElement('div')
+s.style.cssText='position:fixed;left:50%;top:30%;pointer-events:none;z-index:2147483646;transform:translate(-50%,-50%);font:44px/1 system-ui;color:#ffe9ae;text-shadow:0 0 14px #ffb700,0 0 38px #ffcc49'
+s.textContent='✦';document.body.append(s)
+const finish=()=>{s.remove();if(typeof window.bloom==='function')window.bloom(innerWidth*.5,innerHeight*.3,'star')}
+if(!s.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){finish();return}
+s.animate([{transform:'translate(-50%,43vh) scale(.3) rotate(-140deg)'},{transform:'translate(-125%,15vh) scale(1.22) rotate(-45deg)',offset:.6},{transform:'translate(-50%,-50%) scale(.9) rotate(0deg)'}],{duration:1040,easing:'cubic-bezier(.3,.15,.3,1)'}).onfinish=finish
+}
+}
+window.wish=()=>{if(!d)make();if(!d.open){d.prepare();if(d.showModal)d.showModal();else d.setAttribute('open','')}}
+})();
+;
+;(()=>{
+let d;
+window.gift=()=>{
+ if(!d){
+ const s=document.createElement('style');s.textContent=`
+ #nyGift{position:fixed;inset:0;margin:auto;width:min(91vw,404px);padding:0;max-height:92vh;max-height:92dvh;overflow:auto;background:#fff5db;color:#512531;border:1px solid #f9d89a;border-radius:10px;box-shadow:0 24px 70px #02041c88;font:16px/1.8 "Songti SC","STSong",serif;text-align:left;transform:none}
+ #nyGift:not([open]){display:none}
+ #nyGift[open]{display:block;animation:nyOpen .5s cubic-bezier(.18,.88,.24,1.1)}
+ #nyGift::backdrop{background:#080d30cf;backdrop-filter:blur(6px)}
+ @keyframes nyOpen{from{opacity:0;transform:translateY(32px) scale(.9) rotate(-3deg)}to{opacity:1;transform:none}}
+ #nyGift .letterPaper{padding:22px clamp(14px,5vw,25px);margin:7px;border:1px solid #d4a65c;border-radius:5px;background:radial-gradient(ellipse at 8% 1%,#fffdf3,transparent 55%),linear-gradient(145deg,#fff6de,#ffefcf)}
+ #nyGift .stamp{color:#a16930;font:600 11px/2 Georgia,serif;letter-spacing:2px}
+ #nyGift .letterTitle{font:800 clamp(21px,6vw,26px)/1.5 "Songti SC","STSong",serif;color:#932b35;margin:14px 0 8px}
+ #nyGift .letterBody{font:500 clamp(15px,4.2vw,17px)/2 "Songti SC","STSong",serif;background:repeating-linear-gradient(transparent 0 calc(2em - 1px),#bf924b40 calc(2em - 1px) 2em);letter-spacing:.4px;text-align:justify}
+ #nyGift .signed{text-align:right;color:#992f37;font-weight:bold;margin:15px 0 19px}
+ #nyGift button{appearance:none;position:static;transform:none;box-shadow:none;width:auto;height:auto;padding:13px 4px;margin:0;display:block;cursor:pointer;border:1px solid #ad743c;border-radius:6px;background:#fff3d3;color:#862536;font:600 clamp(12px,3.6vw,15px)/1.2 system-ui,sans-serif}
+ #nyGift .letterBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #nyGift button:first-child{background:linear-gradient(#b64140,#922434);color:#fff1c9}
+ #nyGift button.dismissGift{position:absolute;right:14px;top:14px;border:0;padding:0;width:42px;height:42px;color:#933b33;font:24px/42px Arial;background:none}
+ @media(prefers-reduced-motion:reduce){#nyGift[open]{animation:none}}
+ `;document.head.append(s);
+ d=document.createElement('dialog');d.id='nyGift';d.setAttribute('aria-label','给高一一班的新年信');
+ d.innerHTML=`<div class="letterPaper"><div class="stamp">✦　2027 · 01 · 01　✦</div><button class="dismissGift" aria-label="收起信笺">×</button><div class="letterTitle">高一一班，元旦快乐！</div><div class="letterBody">军训时在「藤韵书香」下拍合照，身边好多人还叫不上名字。到了运动会，隔着大半个操场，光听喊加油的声音就知道是谁了。<br>愿新的一年，大家身体健康，学业进步，难题有解，课间有笑，下次合照，一个都不少。</div><div class="signed">2027 快乐！　学姐留爪 ฅ</div><div class="letterBtns"><button>放一场烟花</button><button>生成新年海报</button></div></div>`;
+ document.body.append(d);
+ const [close,sky,poster]=d.querySelectorAll('button');
+ close.onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+ sky.onclick=()=>{d.close();window.finale()};poster.onclick=()=>{d.close();window.poster()};
+ }
+ if(!d.open)d.showModal();d.scrollTop=0;
+};
+})();
+;
+;(()=>{
+ let cached;
+ function load(name){
+  return new Promise((resolve,reject)=>{
+   const im=new Image();
+   im.onload=()=>resolve(im);im.onerror=reject;im.src=name;
+  })
+ }
+ async function make(){
+  const [campus,first,second]=await Promise.all([load('campus.webp'),load('class1.webp'),load('class2.webp')]);
+  const c=document.createElement('canvas');c.width=1080;c.height=1728;
+  const g=c.getContext('2d'),tau=Math.PI*2;
+  let seed=2027;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  function fade(y,h,colors){
+   const color=g.createLinearGradient(0,y,0,y+h);
+   colors.forEach((k,i)=>color.addColorStop(i/(colors.length-1),k));return color
+  }
+  function text(str,y,size,col,font='600',x=540){
+   g.fillStyle=col;g.font=font+' '+size+'px "Songti SC","Noto Serif CJK SC",serif';g.textAlign='center';g.fillText(str,x,y)
+  }
+  function light(x,y,r,color){
+   const fill=g.createRadialGradient(x,y,0,x,y,r);fill.addColorStop(0,color);fill.addColorStop(1,color.slice(0,7)+'00');
+   g.fillStyle=fill;g.fillRect(x-r,y-r,r*2,r*2)
+  }
+  g.fillStyle=fade(0,1728,['#0a1030','#272056','#62508a','#292252','#0d1436']);g.fillRect(0,0,1080,1728);
+  g.globalCompositeOperation='lighter';
+  for(let i=0;i<620;i++){
+   let x=random()*1080,y=random()*1728,r=random()**2*1.85+.45;
+   g.fillStyle='#ffeac697';g.beginPath();g.arc(x,y,r,0,tau);g.fill();
+   if(i%14===0){light(x,y,17,'#ffbd6075');g.fillStyle='#ffe1aaac';g.fillRect(x-.85,y-9,1.7,18);g.fillRect(x-6,y-.85,12,1.7)}
+  }
+  function fire(x,y,r,col){
+   light(x,y,r*1.25,col+'33');
+   for(let i=0;i<100;i++){
+    const a=(i+random()*.5)*tau/100,d=(.18+.84*Math.sqrt(random()))*r,
+    dx=Math.cos(a)*d,dy=Math.sin(a)*d,fall=d*d/r*.19;
+    const m=.18+random()*.5;
+    g.beginPath();g.moveTo(x+dx*m,y+dy*m+fall*m*m);g.quadraticCurveTo(x+dx*(1+m)/2,y+dy*(1+m)/2+fall*m,x+dx,y+dy+fall);
+    g.strokeStyle=col+'83';g.lineWidth=.8+random();g.stroke();
+    light(x+dx,y+dy+fall,10,col+'af');
+    g.fillStyle='#fff3d6';g.fillRect(x+dx-1.35,y+dy+fall-1.35,2.7,2.7);
+   }
+  }
+  fire(79,223,206,'#ffae57');fire(970,164,178,'#ff7391');fire(943,446,105,'#ffc86e');fire(97,457,94,'#ad96ff');
+  light(525,813,510,'#f5a06669');
+  g.globalCompositeOperation='source-over';
+  text('北化附中  ·  高一一班',108,40,'#fff0c6');
+  g.shadowColor='#f79e5480';g.shadowBlur=32;
+  text('2027',362,266,fade(153,230,['#fffbe7','#ffdf8f','#eb9972']),'bold');
+  g.shadowBlur=0;text('元 旦 快 乐',484,76,'#fff2ce');
+  text('愿我们学业进步，身体健康，天天有说有笑。',567,34,'#fff4e3','500');
+  function contain(im,x,y,w,h){
+   const k=Math.min(w/im.width,h/im.height),a=im.width*k,b=im.height*k;
+   g.drawImage(im,x+(w-a)/2,y+(h-b)/2,a,b)
+  }
+  g.shadowColor='#09071d9c';g.shadowBlur=32;g.shadowOffsetY=22;
+  contain(campus,26,592,1028,528);
+  function photo(im,x,y,angle,title){
+   g.save();g.translate(x,y);g.rotate(angle);
+   g.fillStyle='#fff9e9';g.fillRect(-242,-192,484,384);g.shadowBlur=0;g.shadowOffsetY=0;
+   contain(im,-227,-177,454,303);text(title,171,26,'#624739','600',0);g.restore()
+  }
+  photo(first,284,1340,-.058,'一起走过的 2026');photo(second,796,1347,.057,'一起奔赴的 2027');
+  g.shadowBlur=0;g.shadowOffsetY=0;
+  text('✦    新的一年，一班还要一起拍好多合照。    ✦',1644,34,'#ffdfa1');
+  return c.toDataURL('image/jpeg',.94)
+ }
+ window.poster=async function(){
+  if(document.getElementById('class27poster'))return;
+  const box=document.createElement('div');box.id='class27poster';box.setAttribute('role','dialog');box.setAttribute('aria-label','新年合照海报');box.setAttribute('aria-modal','true');
+  box.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#05081ef5;color:#fff3ce;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;touch-action:auto;font:15px system-ui';
+  const label=document.createElement('div'),bar=document.createElement('div'),close=document.createElement('button'),link=document.createElement('a');
+  label.innerText='正在冲洗一班的合照…';close.textContent='关闭';close.type='button';link.textContent='下载海报';link.download='高一一班-2027元旦快乐.jpg';
+  bar.style.cssText='display:flex;gap:16px;align-items:center';
+  close.style.cssText=link.style.cssText='position:static;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1px solid #ffeba979;border-radius:30px;background:#222241;color:#fff0c9;cursor:pointer;height:42px;width:auto;font:15px system-ui;text-decoration:none;box-shadow:none;transform:none';
+  link.style.background='#ffdda3';link.style.color='#1c1432';
+  bar.append(close);box.append(label,bar);document.body.append(box);
+  const prev=document.activeElement;
+  function end(){box.remove();document.removeEventListener('keydown',key,true);prev?.focus()}
+  function key(e){if(e.key==='Escape'){e.stopPropagation();end()}}
+  document.addEventListener('keydown',key,true);close.onclick=end;close.focus();
+  box.onclick=e=>{e.stopPropagation();if(e.target===box)end()};
+  try{
+   const data=await(cached||(cached=make()));
+   const image=new Image();image.src=data;image.alt='北化附中高一一班元旦快乐';
+   image.style.cssText='position:static;display:block;pointer-events:auto;width:auto;height:auto;max-width:92vw;max-height:calc(100% - 115px);object-fit:contain;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;touch-action:auto';
+   box.prepend(image);label.textContent='长按图片保存，或下载海报';link.href=data;bar.prepend(link);
+  }catch(e){
+   cached=null;label.textContent=location.protocol==='file:'?'请用网页链接打开，浏览器限制了本地图片导出。':'合照还没加载好，稍后再试一次吧。'
+  }
+ };
+})();
+;
+</script></html>
