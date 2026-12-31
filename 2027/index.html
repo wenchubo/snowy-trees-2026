@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#0b1032"><link rel="icon" href="data:,"><title>高一一班，元旦快乐！｜北化附中 2027</title>
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#0b1032"><link rel="preload" as="image" href="campus.webp" fetchpriority="high"><link rel="icon" href="data:,"><title>高一一班，元旦快乐！｜北化附中 2027</title>
 <style>
 *{box-sizing:border-box}body{background:#101533;margin:0;color:#fff4dc;font:15px system-ui,"PingFang SC",sans-serif}button{background:none;color:inherit;font:inherit;cursor:pointer;padding:0;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active{scale:.96}
 main{height:100vh;height:100svh;min-height:550px;position:relative;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 56%,#87567e 0%,#313165 35%,transparent 70%),linear-gradient(#070c27,#151b44 43%,#242752 62%,#090e27 99%);--u:min(1vw,.57svh)}
@@ -25,11 +25,25 @@ nav{display:flex;gap:clamp(15px,7vw,58px);margin-top:1.7svh}nav button{display:f
 <div class="hero"><div class="en">HAPPY NEW YEAR</div><div class="year">2027</div><h1>高一一班，元旦快乐！</h1><p>愿我们学业进步，身体健康，天天开心。</p></div>
 <div class="stage"><button class="land" onclick="album(2)"><img src="campus.webp" fetchpriority="high" alt="看北化附中校园"></button>
 <button class="pic" onclick="album(0)"><img src="small1.webp" alt="军训合照"></button><button class="pic second" onclick="album(1)"><img src="small2.webp" alt="运动会合照"></button>
-<button class="cat" aria-label="喂学姐" onclick="pet()"><svg viewBox="85 20 235 345"><clipPath id="outline"><path d="M103 101C91 28 96 11 149 57Q199 34 248 60C291 27 301 34 281 109Q305 166 252 189Q270 230 261 280C312 262 322 331 277 345L223 347Q203 353 190 347Q167 352 151 345Q126 349 111 341Q99 339 103 320Q94 292 112 268Q105 243 125 185Q78 157 103 101"/></clipPath><image href="cat.webp" width="400" height="400" clip-path="url(#outline)"/></svg></button></div>
+<button class="cat" aria-label="喂学姐" onclick="pet()"><svg viewBox="85 20 235 345"><clipPath id="outline"><path d="M104 102C92 21 106 12 149 57Q199 34 248 60C289 27 300 33 278 109C299 154 273 175 246 189Q263 237 254 281C308 259 323 333 271 344L223 347Q203 353 190 347Q167 352 151 345Q126 349 111 341Q99 339 103 320Q94 292 112 268Q105 243 125 185Q79 156 104 102"/></clipPath><image href="cat.webp" width="400" height="400" clip-path="url(#outline)"/></svg></button></div>
 <div class="foot"><button id="clock" onclick="finale()">✦　点亮一班的夜空　✦</button>
 <button class="open" onclick="gift()"><svg viewBox="0 0 24 24" fill="#ce4239"><rect x="3" y="11" width="18" height="11" rx="2"/><rect x="1" y="6" width="22" height="6" rx="1"/><path d="M12 7C0 8 6-5 12 7C18-5 24 8 12 7" fill="none" stroke="#ce4239" stroke-width="2"/><path stroke="#ffefb8" stroke-width="3" d="M12 6V22"/></svg>拆开新年礼物</button>
 <nav><button onclick="album(0)"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>翻相册</button><button onclick="wish()"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>许个愿</button><button onclick="pet()"><svg viewBox="0 0 24 24"><path d="M3 4l5 4q4-2 8 0l5-4v11Q21 21 12 21T3 15Z M8 13v1m8-1v1m-5 2h2"/></svg>喂学姐</button><button onclick="finale()"><svg viewBox="0 0 24 24"><path d="M12 8V2m0 20v-6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></svg>放烟花</button></nav></div></main>
 <script>
+const thumbs=[...document.querySelectorAll('.pic img')];
+const groupImages=['class1.webp','class2.webp'];
+const readyPhotos=[];
+function getGroup(i){
+ if(!readyPhotos[i])readyPhotos[i]=new Promise((res,rej)=>{
+ const photo=new Image();photo.decoding='async';photo.onload=()=>res(photo);photo.onerror=()=>{readyPhotos[i]=null;rej(new Error('photo'))};photo.src=groupImages[i]
+ });
+ return readyPhotos[i]
+}
+function shareGroup(i){
+ const fallback=()=>thumbs[i].naturalWidth?thumbs[i]:getGroup(i);
+ return Promise.race([getGroup(i).catch(fallback),new Promise(resolve=>setTimeout(()=>resolve(fallback()),2100))])
+}
+
 let before=false;function tick(){let s=Math.ceil((Date.parse('2027-01-01T00:00:00+08:00')-Date.now())/1000);if(before&&s<=0)finale();before=s>0;document.getElementById('clock').textContent=before?'距 2027 还有　'+[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(' : '):'✦　新年第一场烟花，送给你　✦'}setInterval(tick,500);tick()
 document.querySelector('main').onclick=e=>{if(!e.target.closest('button'))bloom(e.clientX,e.clientY)}
 ;(()=>{
@@ -219,7 +233,11 @@ window.album=(index=0)=>{
  turn=n=>{
  i=((n%pages.length)+pages.length)%pages.length;
  const [url,title,desc]=pages[i];scale=1;x=y=0;gesture=null;
- img.alt=title+'，'+desc;img.src=url;
+ img.alt=title+'，'+desc;
+ if(i<2){
+ const requested=i;img.src=thumbs[i].src;
+ getGroup(i).then(photo=>{if(requested===i&&d.open)img.src=photo.src}).catch(()=>{})
+ }else img.src=url;
  $('.naCaption strong').textContent=title;$('.naCaption span').textContent=desc;
  $('.naNo').textContent='0'+(i+1)+' / 05';paint();
  };
@@ -391,7 +409,7 @@ window.gift=()=>{
   })
  }
  async function make(){
-  const [campus,first,second]=await Promise.all([load('campus.webp'),load('class1.webp'),load('class2.webp')]);
+  const [campus,first,second]=await Promise.all([load('campus.webp'),shareGroup(0),shareGroup(1)]);
   const c=document.createElement('canvas');c.width=1080;c.height=1728;
   const g=c.getContext('2d'),tau=Math.PI*2;
   let seed=2027;
@@ -448,7 +466,7 @@ window.gift=()=>{
   photo(first,284,1340,-.058,'一起走过的 2026');photo(second,796,1347,.057,'一起奔赴的 2027');
   g.shadowBlur=0;g.shadowOffsetY=0;
   text('✦    新的一年，一班还要一起拍好多合照。    ✦',1644,34,'#ffdfa1');
-  return c.toDataURL('image/jpeg',.94)
+  if(first===thumbs[0]||second===thumbs[1])cached=null;return c.toDataURL('image/jpeg',.94)
  }
  window.poster=async function(){
   if(document.getElementById('class27poster'))return;
